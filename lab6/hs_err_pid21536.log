@@ -1,0 +1,200 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (malloc) failed to allocate 32744 bytes for ChunkPool::allocate
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   The process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Zero Based Compressed Oops mode in which the Java heap is
+#     placed in the first 32GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 32GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (allocation.cpp:272), pid=21536, tid=0x0000000000005b94
+#
+# JRE version: Java(TM) SE Runtime Environment (8.0_202-b08) (build 1.8.0_202-b08)
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (25.202-b08 mixed mode windows-amd64 compressed oops)
+# Failed to write core dump. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000000001de5c800):  JavaThread "C2 CompilerThread1" daemon [_thread_in_native, id=23444, stack(0x000000001e730000,0x000000001e830000)]
+
+Stack: [0x000000001e730000,0x000000001e830000]
+[error occurred during error reporting (printing stack bounds), id 0xc0000005]
+
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+
+
+Current CompileTask:
+C2:    253  210       4       java.util.Formatter::parse (151 bytes)
+
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+  0x000000001deed000 JavaThread "Service Thread" daemon [_thread_blocked, id=15100, stack(0x000000001ea30000,0x000000001eb30000)]
+  0x000000001de6f800 JavaThread "C1 CompilerThread3" daemon [_thread_blocked, id=16316, stack(0x000000001e930000,0x000000001ea30000)]
+  0x000000001de62800 JavaThread "C2 CompilerThread2" daemon [_thread_in_native, id=15988, stack(0x000000001e830000,0x000000001e930000)]
+=>0x000000001de5c800 JavaThread "C2 CompilerThread1" daemon [_thread_in_native, id=23444, stack(0x000000001e730000,0x000000001e830000)]
+  0x000000001de59000 JavaThread "C2 CompilerThread0" daemon [_thread_in_native, id=18752, stack(0x000000001e630000,0x000000001e730000)]
+  0x000000001de57000 JavaThread "Attach Listener" daemon [_thread_blocked, id=2104, stack(0x000000001e530000,0x000000001e630000)]
+  0x000000001de56000 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=21880, stack(0x000000001e430000,0x000000001e530000)]
+  0x0000000002549000 JavaThread "Finalizer" daemon [_thread_blocked, id=11272, stack(0x000000001e230000,0x000000001e330000)]
+  0x0000000002547800 JavaThread "Reference Handler" daemon [_thread_blocked, id=15936, stack(0x000000001dd30000,0x000000001de30000)]
+  0x000000000224e000 JavaThread "main" [_thread_in_vm, id=19720, stack(0x0000000002350000,0x0000000002450000)]
+
+Other Threads:
+  0x000000001bf5a000 VMThread [stack: 0x000000001dc30000,0x000000001dd30000] [id=12928]
+  0x000000001deff000 WatcherThread [stack: 0x000000001eb30000,0x000000001ec30000] [id=3548]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+heap address: 0x00000006c1e00000, size: 4066 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 3
+Compressed class space size: 1073741824 Address: 0x00000007c0000000
+
+Heap:
+ PSYoungGen      total 76288K, used 6553K [0x000000076b500000, 0x0000000770a00000, 0x00000007c0000000)
+  eden space 65536K, 10% used [0x000000076b500000,0x000000076bb66688,0x000000076f500000)
+  from space 10752K, 0% used [0x000000076ff80000,0x000000076ff80000,0x0000000770a00000)
+  to   space 10752K, 0% used [0x000000076f500000,0x000000076f500000,0x000000076ff80000)
+ ParOldGen       total 175104K, used 0K [0x00000006c1e00000, 0x00000006cc900000, 0x000000076b500000)
+  object space 175104K, 0% used [0x00000006c1e00000,0x00000006c1e00000,0x00000006cc900000)
+ Metaspace       used 3289K, capacity 4506K, committed 4864K, reserved 1056768K
+  class space    used 370K, capacity 390K, committed 512K, reserved 1048576K
+
+Card table byte_map: [0x0000000011910000,0x0000000012110000] byte_map_base: 0x000000000e301000
+
+Marking Bits: (ParMarkBitMap*) 0x000000005dbf5ce0
+ Begin Bits: [0x0000000012e60000, 0x0000000016de8000)
+ End Bits:   [0x0000000016de8000, 0x000000001ad70000)
+
+Polling page: 0x0000000000550000
+
+CodeCache: size=245760Kb used=1524Kb max_used=1536Kb free=244235Kb
+ bounds [0x0000000002550000, 0x00000000027c0000, 0x0000000011550000]
+ total_blobs=446 nmethods=205 adapters=154
+ compilation: enabled
+
+Compilation events (10 events):
+Event: 0.235 Thread 0x000000001de5c800 nmethod 202 0x00000000026caa90 code [0x00000000026cabe0, 0x00000000026cad98]
+Event: 0.236 Thread 0x000000001de62800 nmethod 200 0x00000000026ca590 code [0x00000000026ca6e0, 0x00000000026ca938]
+Event: 0.236 Thread 0x000000001de62800  204   !   4       java.util.Formatter::format (271 bytes)
+Event: 0.236 Thread 0x000000001de5c800  205   !   4       java.util.regex.Pattern::matcher (44 bytes)
+Event: 0.236 Thread 0x000000001de59000 nmethod 203 0x00000000026ca150 code [0x00000000026ca2a0, 0x00000000026ca438]
+Event: 0.237 Thread 0x000000001de59000  206       4       java.util.Formatter$FormatSpecifier::<init> (246 bytes)
+Event: 0.243 Thread 0x000000001de5c800 nmethod 205 0x00000000026d0d50 code [0x00000000026d0ec0, 0x00000000026d1338]
+Event: 0.244 Thread 0x000000001de5c800  207       4       java.util.ArrayList::toArray (60 bytes)
+Event: 0.247 Thread 0x000000001de5c800 nmethod 207 0x00000000026c9cd0 code [0x00000000026c9e20, 0x00000000026ca018]
+Event: 0.247 Thread 0x000000001de5c800  210       4       java.util.Formatter::parse (151 bytes)
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (6 events):
+Event: 0.042 Thread 0x000000000224e000 Exception <a 'java/lang/NoSuchMethodError': Method sun.misc.Unsafe.defineClass(Ljava/lang/String;[BII)Ljava/lang/Class; name or signature does not match> (0x000000076b507cb0) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot
+Event: 0.042 Thread 0x000000000224e000 Exception <a 'java/lang/NoSuchMethodError': Method sun.misc.Unsafe.prefetchRead(Ljava/lang/Object;J)V name or signature does not match> (0x000000076b507f98) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot\src\share\vm\prim
+Event: 0.115 Thread 0x000000000224e000 Exception <a 'java/security/PrivilegedActionException'> (0x000000076b58e400) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot\src\share\vm\prims\jvm.cpp, line 1502]
+Event: 0.115 Thread 0x000000000224e000 Exception <a 'java/security/PrivilegedActionException'> (0x000000076b58e7f8) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot\src\share\vm\prims\jvm.cpp, line 1502]
+Event: 0.117 Thread 0x000000000224e000 Exception <a 'java/security/PrivilegedActionException'> (0x000000076b592650) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot\src\share\vm\prims\jvm.cpp, line 1502]
+Event: 0.117 Thread 0x000000000224e000 Exception <a 'java/security/PrivilegedActionException'> (0x000000076b592a48) thrown at [C:\re\workspace\8-2-build-windows-amd64-cygwin\jdk8u202\12323\hotspot\src\share\vm\prims\jvm.cpp, line 1502]
+
+Events (10 events):
+Event: 0.133 loading class java/util/Formatter$FormatSpecifier
+Event: 0.133 loading class java/util/Formatter$FormatString
+Event: 0.133 loading class java/util/Formatter$FormatString done
+Event: 0.134 loading class java/util/Formatter$FormatSpecifier done
+Event: 0.134 loading class java/util/Formatter$Flags
+Event: 0.134 loading class java/util/Formatter$Flags done
+Event: 0.134 loading class java/util/Formatter$Conversion
+Event: 0.134 loading class java/util/Formatter$Conversion done
+Event: 0.134 loading class java/util/Formattable
+Event: 0.134 loading class java/util/Formattable done
+
+
+Dynamic libraries:
+0x00007ff737cc0000 - 0x00007ff737cf7000 	C:\Program Files\Java\jre1.8.0_202\bin\javaw.exe
+0x00007fff39680000 - 0x00007fff3986d000 	C:\Windows\SYSTEM32\ntdll.dll
+0x00007fff39260000 - 0x00007fff39313000 	C:\Windows\System32\KERNEL32.DLL
+0x00007fff35750000 - 0x00007fff359e5000 	C:\Windows\System32\KERNELBASE.dll
+0x00007fff388e0000 - 0x00007fff38983000 	C:\Windows\System32\ADVAPI32.dll
+0x00007fff395b0000 - 0x00007fff3964e000 	C:\Windows\System32\msvcrt.dll
+0x00007fff393b0000 - 0x00007fff3944f000 	C:\Windows\System32\sechost.dll
+0x00007fff38fd0000 - 0x00007fff390f0000 	C:\Windows\System32\RPCRT4.dll
+0x00007fff38b10000 - 0x00007fff38ca7000 	C:\Windows\System32\USER32.dll
+0x00007fff35ce0000 - 0x00007fff35d00000 	C:\Windows\System32\win32u.dll
+0x00007fff39320000 - 0x00007fff39349000 	C:\Windows\System32\GDI32.dll
+0x00007fff35aa0000 - 0x00007fff35c3c000 	C:\Windows\System32\gdi32full.dll
+0x00007fff35c40000 - 0x00007fff35ce0000 	C:\Windows\System32\msvcp_win.dll
+0x00007fff36680000 - 0x00007fff3677a000 	C:\Windows\System32\ucrtbase.dll
+0x00007fff29480000 - 0x00007fff296f9000 	C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.17763.1697_none_de7644c45346d6cf\COMCTL32.dll
+0x00007fff36b40000 - 0x00007fff36e6e000 	C:\Windows\System32\combase.dll
+0x00007fff36830000 - 0x00007fff368af000 	C:\Windows\System32\bcryptPrimitives.dll
+0x00007fff38a60000 - 0x00007fff38a8e000 	C:\Windows\System32\IMM32.DLL
+0x000000005d130000 - 0x000000005d202000 	C:\Program Files\Java\jre1.8.0_202\bin\msvcr100.dll
+0x000000005d3d0000 - 0x000000005dc75000 	C:\Program Files\Java\jre1.8.0_202\bin\server\jvm.dll
+0x00007fff390f0000 - 0x00007fff390f8000 	C:\Windows\System32\PSAPI.DLL
+0x00007fff1ccf0000 - 0x00007fff1ccf9000 	C:\Windows\SYSTEM32\WSOCK32.dll
+0x00007fff2b900000 - 0x00007fff2b924000 	C:\Windows\SYSTEM32\WINMM.dll
+0x00007fff39100000 - 0x00007fff3916d000 	C:\Windows\System32\WS2_32.dll
+0x00007fff2c8e0000 - 0x00007fff2c8ea000 	C:\Windows\SYSTEM32\VERSION.dll
+0x00007fff2b8d0000 - 0x00007fff2b8fd000 	C:\Windows\SYSTEM32\winmmbase.dll
+0x00007fff35ee0000 - 0x00007fff35f2a000 	C:\Windows\System32\cfgmgr32.dll
+0x00007fff2e280000 - 0x00007fff2e28f000 	C:\Program Files\Java\jre1.8.0_202\bin\verify.dll
+0x00007fff27d40000 - 0x00007fff27d69000 	C:\Program Files\Java\jre1.8.0_202\bin\java.dll
+0x00007fff2af40000 - 0x00007fff2af56000 	C:\Program Files\Java\jre1.8.0_202\bin\zip.dll
+0x00007fff373e0000 - 0x00007fff388da000 	C:\Windows\System32\SHELL32.dll
+0x00007fff36a90000 - 0x00007fff36b38000 	C:\Windows\System32\shcore.dll
+0x00007fff35f30000 - 0x00007fff3667b000 	C:\Windows\System32\windows.storage.dll
+0x00007fff356c0000 - 0x00007fff356e4000 	C:\Windows\System32\profapi.dll
+0x00007fff356f0000 - 0x00007fff3574d000 	C:\Windows\System32\powrprof.dll
+0x00007fff39350000 - 0x00007fff393a2000 	C:\Windows\System32\shlwapi.dll
+0x00007fff356a0000 - 0x00007fff356b1000 	C:\Windows\System32\kernel.appcore.dll
+0x00007fff35a50000 - 0x00007fff35a67000 	C:\Windows\System32\cryptsp.dll
+
+VM Arguments:
+jvm_args: -Dfile.encoding=Cp1251 
+java_command: u3
+java_class_path (initial): D:\Шарага\джава\говно №6\bin
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+PATH=C:/Program Files/Java/jre1.8.0_202/bin/server;C:/Program Files/Java/jre1.8.0_202/bin;C:/Program Files/Java/jre1.8.0_202/lib/amd64;C:\app\ed\product\18.0.0\dbhomeXE\bin;D:\app\client\ed\product\19.0.0\client_1\bin;C:\Program Files (x86)\Intel\iCLS Client\;C:\Program Files\Intel\iCLS Client\;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files (x86)\Intel\Intel(R) Management Engine Components\IPT;C:\Program Files\Intel\Intel(R) Management Engine Components\IPT;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Intel\WiFi\bin\;C:\Program Files\Common Files\Intel\WirelessCommon\;C:\Program Files\Microsoft SQL Server\110\Tools\Binn\;C:\Program Files (x86)\Git\cmd;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\Program Files\dotnet\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files (x86)\dotnet\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Users\ed\AppData\Local\Microsoft\WindowsApps;C:\Program Files\Intel\WiFi\bin\;C:\Program Files\Common Files\Intel\WirelessCommon\;C:\Users\ed\AppData\Local\GitHubDesktop\bin;C:\Users\ed\.dotnet\tools;C:\Windows\system32;
+USERNAME=ed
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 142 Stepping 10, GenuineIntel
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 10.0 , 64 bit Build 17763 (10.0.17763.475)
+
+CPU:total 8 (initial active 8) (4 cores per cpu, 2 threads per core) family 6 model 142 stepping 10, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, erms, 3dnowpref, lzcnt, ht, tsc, tscinvbit, bmi1, bmi2, adx
+
+Memory: 4k page, physical 16653308k(6716340k free), swap 17472508k(5148k free)
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (25.202-b08) for windows-amd64 JRE (1.8.0_202-b08), built on Dec 15 2018 19:54:30 by "java_re" with MS VC++ 10.0 (VS2010)
+
+time: Wed Jan 27 00:11:39 2021
+timezone: Финляндия (зима)
+elapsed time: 0 seconds (0d 0h 0m 0s)
+
